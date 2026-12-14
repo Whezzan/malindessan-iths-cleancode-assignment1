@@ -1,0 +1,28 @@
+
+namespace CrmApp.Tests
+{
+    [Collection("Store")]
+    public class CustomerServiceTests
+    {
+        private readonly CrmService _svc = new();
+
+        public CustomerServiceTests()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel", Email = "anna@example.test", Company = "Exempel AB", DealValue = 1250.10 },
+                new PremiumCustomer { Id = 2, Name = "Bo Testsson", Email = "bo@example.test", Company = "Testbolaget", Type = "Premium", DealValue = 980.20 },
+            };
+        }
+
+        [Fact]
+        public void Search_finds_Bo_by_company_name()
+        {
+            var result = _svc.Search("testbolaget");
+
+            var customer = Assert.Single(result);
+
+            Assert.Equal("Bo Testsson", customer.Name);
+        }
+    }
+}
