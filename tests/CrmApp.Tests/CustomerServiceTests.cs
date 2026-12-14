@@ -24,5 +24,18 @@ namespace CrmApp.Tests
 
             Assert.Equal("Bo Testsson", customer.Name);
         }
+
+        [Fact]
+        public void Can_get_customer_after_adding()
+        {
+            var newCustomer = new Customer { Name = "Torkel Test", Email = "torkel@test.test", Company = "TestCompany" };
+
+            _svc.Add(newCustomer);
+
+            var savedCustomer = _svc.GetById(newCustomer.Id);
+
+            Assert.NotNull(savedCustomer);
+            Assert.Equal("torkel@test.test", savedCustomer.Email);
+        }
     }
 }
