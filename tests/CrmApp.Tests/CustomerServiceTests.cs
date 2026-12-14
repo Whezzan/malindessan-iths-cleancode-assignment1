@@ -37,5 +37,19 @@ namespace CrmApp.Tests
             Assert.NotNull(savedCustomer);
             Assert.Equal("torkel@test.test", savedCustomer.Email);
         }
+
+        [Fact]
+        public void Customer_status_shows_archived()
+        {
+            const int customerId = 1;
+
+            _svc.Archive(customerId);
+
+            var archivedCustomer = _svc.GetById(customerId);
+
+            Assert.NotNull(archivedCustomer);
+            Assert.Equal("Arkiverad", archivedCustomer.Status);
+        }
+
     }
 }
