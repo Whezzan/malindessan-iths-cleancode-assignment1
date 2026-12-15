@@ -92,7 +92,7 @@ namespace CrmApp.Tests
         }
 
         [Fact]
-        public void Delete_customer_with_unknown_id_changes_nothing()
+        public void Delete_customer_with_unknown_id_deletes_no_customer()
         {
             _sut.Delete(999);
 
