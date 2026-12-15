@@ -154,5 +154,40 @@ namespace CrmApp.Tests
 
             Assert.Equal(2, foundCustomers.Count);
         }
+
+        [Fact]
+        public void Stats_shows_count_and_average_deal_value_per_status()
+        {
+            var activeCustomerWithDeal100 = new Customer { Status = "Active", DealValue = 100 };
+            var activeCustomerWithDeal300 = new Customer { Status = "Active", DealValue = 300 };
+            var leadCustomerWithDeal50 = new Customer { Status = "Lead", DealValue = 50 };
+            var lostCustomerWithDeal10 = new Customer { Status = "Lost", DealValue = 10 };
+
+            Store.Customers = new List<Customer>
+            {
+                activeCustomerWithDeal100,
+                activeCustomerWithDeal300,
+                leadCustomerWithDeal50,
+                lostCustomerWithDeal10
+            };
+
+            var statsText = _sut.Stats();
+
+            var twoActiveWithAverage200 = "Active: 2 st, snitt 200\n";
+            var oneLeadWithAverage50 = "Lead: 1 st, snitt 50\n";
+            var oneLostWithAverage10 = "Lost: 1 st, snitt 10\n";
+
+            Assert.Equal(twoActiveWithAverage200 + oneLeadWithAverage50 + oneLostWithAverage10, statsText);
+        }
+
+        [Fact]
+        public void Stats_without_customers_returns_empty_text()
+        {
+            Store.Customers = new List<Customer>();
+
+            var statsText = _sut.Stats();
+
+            Assert.Equal("", statsText);
+        }
     }
 }
