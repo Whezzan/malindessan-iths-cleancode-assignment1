@@ -127,5 +127,16 @@ namespace CrmApp.Tests
 
             Assert.Equal("Arkiverad", johanna.Status);
         }
+
+        [Theory]
+        [InlineData("Anna Exempel")]
+        [InlineData("Anna")]
+        public void Search_by_name_matches_full_name_or_part_of_name(string searchText)
+        {
+            var result = _sut.Search(searchText);
+
+            var customer = Assert.Single(result);
+            Assert.Equal("Anna Exempel", customer.Name);
+        }
     }
 }
