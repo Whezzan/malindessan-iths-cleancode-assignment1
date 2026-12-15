@@ -2,11 +2,11 @@
 namespace CrmApp.Tests
 {
     [Collection("Store")]
-    public class CustomerServiceTests
+    public class CustomerCharacterizationTests
     {
-        private readonly CrmService _svc = new();
+        private readonly CrmService _sut = new();
 
-        public CustomerServiceTests()
+        public CustomerCharacterizationTests()
         {
             Store.Customers = new List<Customer>
             {
@@ -18,7 +18,7 @@ namespace CrmApp.Tests
         [Fact]
         public void Search_finds_Bo_by_company_name()
         {
-            var result = _svc.Search("testbolaget");
+            var result = _sut.Search("testbolaget");
 
             var customer = Assert.Single(result);
 
@@ -30,9 +30,9 @@ namespace CrmApp.Tests
         {
             var newCustomer = new Customer { Name = "Torkel Test", Email = "torkel@test.test", Company = "TestCompany" };
 
-            _svc.Add(newCustomer);
+            _sut.Add(newCustomer);
 
-            var savedCustomer = _svc.GetById(newCustomer.Id);
+            var savedCustomer = _sut.GetById(newCustomer.Id);
 
             Assert.NotNull(savedCustomer);
             Assert.Equal("torkel@test.test", savedCustomer.Email);
@@ -43,9 +43,9 @@ namespace CrmApp.Tests
         {
             const int customerId = 1;
 
-            _svc.Archive(customerId);
+            _sut.Archive(customerId);
 
-            var archivedCustomer = _svc.GetById(customerId);
+            var archivedCustomer = _sut.GetById(customerId);
 
             Assert.NotNull(archivedCustomer);
             Assert.Equal("Arkiverad", archivedCustomer.Status);
