@@ -73,5 +73,13 @@ namespace CrmApp.Tests
 
             Assert.Equal(3, _sut.GetAll().Count);
         }
+
+        [Fact]
+        public void Get_customer_by_unknown_id_returns_null()
+        {
+           var customer = _sut.GetById(999);
+
+            Assert.Null(customer);
+        }
     }
 }
