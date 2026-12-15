@@ -90,5 +90,13 @@ namespace CrmApp.Tests
             Assert.Null(_sut.GetById(1));
             Assert.NotNull(_sut.GetById(2));
         }
+
+        [Fact]
+        public void Delete_customer_with_unknown_id_changes_nothing()
+        {
+            _sut.Delete(999);
+
+            Assert.Equal(2, _sut.GetAll().Count);
+        }
     }
 }
