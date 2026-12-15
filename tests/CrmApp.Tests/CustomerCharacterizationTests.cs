@@ -15,14 +15,17 @@ namespace CrmApp.Tests
             };
         }
 
-        [Fact]
-        public void Search_finds_Bo_by_company_name()
+        [Theory]
+        [InlineData("Testbolaget")]
+        [InlineData("testbolaget")]
+        [InlineData("TESTBOLAGET")]
+        [InlineData("bolag")]
+        public void Search_by_company_ignores_case_and_matches_part_of_name(string searchText)
         {
-            var result = _sut.Search("testbolaget");
+            var result = _sut.Search(searchText);
 
             var customer = Assert.Single(result);
-
-            Assert.Equal("Bo Testsson", customer.Name);
+            Assert.Equal("Testbolaget", customer.Company);
         }
 
         [Fact]
