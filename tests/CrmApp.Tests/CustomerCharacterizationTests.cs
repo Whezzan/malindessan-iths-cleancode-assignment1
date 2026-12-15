@@ -138,5 +138,21 @@ namespace CrmApp.Tests
             var customer = Assert.Single(result);
             Assert.Equal("Anna Exempel", customer.Name);
         }
+
+        [Fact]
+        public void Search_without_match_returns_empty_list()
+        {
+            var foundCustomers = _sut.Search("finns inte");
+
+            Assert.Empty(foundCustomers);
+        }
+
+        [Fact]
+        public void Search_with_empty_text_returns_all_customers()
+        {
+            var foundCustomers = _sut.Search("");
+
+            Assert.Equal(2, foundCustomers.Count);
+        }
     }
 }
