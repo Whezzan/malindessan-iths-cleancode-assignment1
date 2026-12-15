@@ -80,7 +80,7 @@ namespace CrmApp.Tests
         [Fact]
         public void Get_customer_by_unknown_id_returns_null()
         {
-           var customer = _sut.GetById(999);
+            var customer = _sut.GetById(999);
 
             Assert.Null(customer);
         }
@@ -188,6 +188,36 @@ namespace CrmApp.Tests
             var statsText = _sut.Stats();
 
             Assert.Equal("", statsText);
+        }
+
+        [Fact]
+        public void Archiving_a_premium_customer_is_not_supported()
+        {
+            const int premiumCustomerId = 2;
+
+            Assert.Throws<NotSupportedException>(() => _sut.Archive(premiumCustomerId));
+        }
+
+        [Fact]
+        public void Total_value_is_the_sum_of_all_deals()
+        {
+            const double sumOfAnnasAndBosDeals = 2230.3;
+
+            var totalValue = _sut.GetTotalValue();
+
+            Assert.Equal(sumOfAnnasAndBosDeals, totalValue);
+        }
+
+        [Fact]
+        public void Normal_email_is_valid()
+        {
+            Assert.True(Helpers.IsValidEmail("anna@example.test"));
+        }
+
+        [Fact]
+        public void Email_with_only_at_sign_is_accepted()
+        {
+            Assert.True(Helpers.IsValidEmail("@"));
         }
     }
 }
