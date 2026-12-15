@@ -51,5 +51,16 @@ namespace CrmApp.Tests
             Assert.Equal("Arkiverad", archivedCustomer.Status);
         }
 
+        [Fact]
+        public void Double_email_gives_error_and_no_new_customer()
+        {
+            var newCustomer = new Customer { Name = "Anna-Test Test", Email = "anna@example.test" };
+
+            var error = Assert.Throws<InvalidOperationException>(() => _sut.Add(newCustomer));
+
+            Assert.Equal("E-post finns redan", error.Message);
+            Assert.Equal(2, _sut.GetAll().Count);
+        }
+
     }
 }
