@@ -98,5 +98,13 @@ namespace CrmApp.Tests
 
             Assert.Equal(2, _sut.GetAll().Count);
         }
+
+        [Fact]
+        public void Archive_with_unknown_id_archives_no_customer()
+        {
+            _sut.Archive(999);
+
+            Assert.DoesNotContain(_sut.GetAll(), customer => customer.Status == "Arkiverad");
+        }
     }
 }
