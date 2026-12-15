@@ -62,5 +62,16 @@ namespace CrmApp.Tests
             Assert.Equal(2, _sut.GetAll().Count);
         }
 
+        [Theory]
+        [InlineData("", "torkel@test.test")]
+        [InlineData("Torkel Test", "")]
+        public void Add_currently_accepts_empty_name_or_email(string name, string email)
+        {
+            var newCustomer = new Customer { Name = name, Email = email };
+
+            _sut.Add(newCustomer);
+
+            Assert.Equal(3, _sut.GetAll().Count);
+        }
     }
 }
