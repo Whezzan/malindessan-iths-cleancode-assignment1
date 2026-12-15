@@ -81,5 +81,14 @@ namespace CrmApp.Tests
 
             Assert.Null(customer);
         }
+
+        [Fact]
+        public void Delete_removes_correct_customer()
+        {
+            _sut.Delete(1);
+
+            Assert.Null(_sut.GetById(1));
+            Assert.NotNull(_sut.GetById(2));
+        }
     }
 }
