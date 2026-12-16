@@ -30,6 +30,10 @@ namespace CrmApp
             GetById(id)?.Archive();
         }
 
+        public void SendWelcomeMail(Customer c)
+        {
+        }
+
         public List<Customer> Search(string q)
         {
             return Store.Customers
