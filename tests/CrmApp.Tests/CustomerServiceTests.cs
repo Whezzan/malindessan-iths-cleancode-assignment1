@@ -105,5 +105,19 @@ namespace CrmApp.Tests
 
             Assert.Equal(350, totalValue);
         }
+
+        [Fact]
+        public void Stats_returns_count_and_average_deal_value_for_status()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Status = "Active", DealValue = 100 },
+                new Customer { Id = 2, Status = "Active", DealValue = 300 }
+            };
+
+            var statsText = _sut.Stats();
+
+            Assert.Equal("Active: 2 st, snitt 200\n", statsText);
+        }
     }
 }

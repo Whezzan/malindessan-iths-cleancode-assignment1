@@ -41,5 +41,10 @@ namespace CrmApp
         {
             return Store.Customers.Sum(c => c.DealValue);
         }
+
+        public string Stats()
+        {
+            return "";
+        }
     }
 }
