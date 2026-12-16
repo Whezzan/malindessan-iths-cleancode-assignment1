@@ -4,7 +4,10 @@ namespace CrmApp
     {
         public void Add(Customer c)
         {
-
+            if (Store.Customers.Any(x => x.Email == c.Email))
+                throw new InvalidOperationException("E-post finns redan");
+            c.Id = Store.Customers.Count + 1;
+            Store.Customers.Add(c);
         }
     }
 }
