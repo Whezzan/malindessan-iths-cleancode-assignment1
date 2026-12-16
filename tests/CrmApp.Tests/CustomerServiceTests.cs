@@ -62,5 +62,22 @@ namespace CrmApp.Tests
 
             Assert.Equal("Arkiverad", customer.Status);
         }
+
+        [Theory]
+        [InlineData("Bo Testsson")]
+        [InlineData("Testbolaget")]
+        public void Search_finds_customer_by_name_or_company(string searchText)
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel", Company = "Exempel AB" },
+                new Customer { Id = 2, Name = "Bo Testsson", Company = "Testbolaget" }
+            };
+
+            var foundCustomers = _sut.Search(searchText);
+
+            var customer = Assert.Single(foundCustomers);
+            Assert.Equal("Bo Testsson", customer.Name);
+        }
     }
 }

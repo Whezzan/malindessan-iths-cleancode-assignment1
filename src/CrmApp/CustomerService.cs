@@ -24,5 +24,10 @@ namespace CrmApp
         {
             GetById(id)?.Archive();
         }
+
+        public List<Customer> Search(string q)
+        {
+            return new List<Customer>();
+        }
     }
 }
