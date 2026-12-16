@@ -22,6 +22,7 @@ namespace CrmApp
 
         public void Archive(int id)
         {
+            GetById(id)?.Archive();
         }
     }
 }
