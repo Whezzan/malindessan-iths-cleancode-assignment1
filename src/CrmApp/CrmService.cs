@@ -57,9 +57,7 @@ public class CrmService : ICrmService
 
     public List<Customer> Search(string q)
     {
-        return Store.Customers
-            .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
-            .ToList();
+        return _customerService.Search(q);
     }
 
     public List<Note> GetNotes() => Store.Notes;
