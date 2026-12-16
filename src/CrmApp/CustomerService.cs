@@ -17,6 +17,7 @@ namespace CrmApp
 
         public void Delete(int id)
         {
+            Store.Customers.RemoveAll(c => c.Id == id);
         }
     }
 }
