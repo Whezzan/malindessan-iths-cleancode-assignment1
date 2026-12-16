@@ -4,7 +4,7 @@ namespace CrmApp
     {
         public List<Customer> GetAll()
         {
-            return new List<Customer>();
+            return Store.Customers;
         }
 
         public void Add(Customer c)
