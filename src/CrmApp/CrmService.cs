@@ -24,7 +24,7 @@ public class CrmService : ICrmService
 
     public List<Customer> GetAll() => Store.Customers;
 
-    public Customer? GetById(int id) => Store.Customers.FirstOrDefault(c => c.Id == id);
+    public Customer? GetById(int id) => _customerService.GetById(id);
 
     public void Add(Customer c)
     {
