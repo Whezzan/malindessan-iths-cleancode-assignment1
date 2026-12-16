@@ -73,7 +73,7 @@ public class CrmService : ICrmService
         Store.Notes.RemoveAll(n => n.Id == id);
     }
 
-    public double GetTotalValue() => Store.Customers.Sum(c => c.DealValue);
+    public double GetTotalValue() => _customerService.GetTotalValue();
 
     public void SendWelcomeMail(Customer c)
     {
