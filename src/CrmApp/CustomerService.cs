@@ -19,5 +19,9 @@ namespace CrmApp
         {
             Store.Customers.RemoveAll(c => c.Id == id);
         }
+
+        public void Archive(int id)
+        {
+        }
     }
 }

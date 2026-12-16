@@ -51,5 +51,16 @@ namespace CrmApp.Tests
             var remainingCustomer = Assert.Single(Store.Customers);
             Assert.Equal("Bo Testsson", remainingCustomer.Name);
         }
+
+        [Fact]
+        public void Archive_sets_customer_status_to_archived()
+        {
+            var customer = new Customer { Id = 1, Name = "Anna Exempel", Status = "Active" };
+            Store.Customers = new List<Customer> { customer };
+
+            _sut.Archive(1);
+
+            Assert.Equal("Arkiverad", customer.Status);
+        }
     }
 }
