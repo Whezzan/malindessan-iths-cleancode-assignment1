@@ -91,5 +91,19 @@ namespace CrmApp.Tests
 
             Assert.Equal(new List<Customer> { anna, bo }, allCustomers);
         }
+
+        [Fact]
+        public void GetTotalValue_returns_sum_of_all_deal_values()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, DealValue = 100 },
+                new Customer { Id = 2, DealValue = 250 }
+            };
+
+            var totalValue = _sut.GetTotalValue();
+
+            Assert.Equal(350, totalValue);
+        }
     }
 }

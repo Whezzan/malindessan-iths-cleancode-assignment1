@@ -36,5 +36,10 @@ namespace CrmApp
                 .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
                 .ToList();
         }
+
+        public double GetTotalValue()
+        {
+            return 0;
+        }
     }
 }
