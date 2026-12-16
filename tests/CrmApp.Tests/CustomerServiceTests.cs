@@ -9,7 +9,7 @@ namespace CrmApp.Tests
     {
         private readonly CustomerService _sut = new();
 
-        CustomerServiceTests()
+        public CustomerServiceTests()
         {
             Store.Customers = new List<Customer>();
         }
