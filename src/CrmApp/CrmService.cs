@@ -22,7 +22,7 @@ public class CrmService : ICrmService
 {
     private readonly CustomerService _customerService = new();
 
-    public List<Customer> GetAll() => Store.Customers;
+    public List<Customer> GetAll() => _customerService.GetAll();
 
     public Customer? GetById(int id) => _customerService.GetById(id);
 
