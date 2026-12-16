@@ -12,7 +12,7 @@ namespace CrmApp
 
         public Customer? GetById(int id)
         {
-            return null;
+            return Store.Customers.FirstOrDefault(c => c.Id == id);
         }
     }
 }
