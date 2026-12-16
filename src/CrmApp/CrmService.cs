@@ -20,16 +20,15 @@ public interface ICrmService
 
 public class CrmService : ICrmService
 {
+    private readonly CustomerService _customerService = new();
+
     public List<Customer> GetAll() => Store.Customers;
 
     public Customer? GetById(int id) => Store.Customers.FirstOrDefault(c => c.Id == id);
 
     public void Add(Customer c)
     {
-        if (Store.Customers.Any(x => x.Email == c.Email))
-            throw new InvalidOperationException("E-post finns redan");
-        c.Id = Store.Customers.Count + 1;
-        Store.Customers.Add(c);
+        _customerService.Add(c);
     }
 
     public void Update(Customer c)
