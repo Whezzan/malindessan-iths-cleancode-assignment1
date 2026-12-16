@@ -14,5 +14,9 @@ namespace CrmApp
         {
             return Store.Customers.FirstOrDefault(c => c.Id == id);
         }
+
+        public void Delete(int id)
+        {
+        }
     }
 }

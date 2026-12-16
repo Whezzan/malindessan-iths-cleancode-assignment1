@@ -36,5 +36,20 @@ namespace CrmApp.Tests
             Assert.NotNull(customer);
             Assert.Equal("Bo Testsson", customer.Name);
         }
+
+        [Fact]
+        public void Delete_removes_only_customer_with_matching_id()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel" },
+                new Customer { Id = 2, Name = "Bo Testsson" }
+            };
+
+            _sut.Delete(1);
+
+            var remainingCustomer = Assert.Single(Store.Customers);
+            Assert.Equal("Bo Testsson", remainingCustomer.Name);
+        }
     }
 }
