@@ -9,5 +9,10 @@ namespace CrmApp
             c.Id = Store.Customers.Count + 1;
             Store.Customers.Add(c);
         }
+
+        public Customer? GetById(int id)
+        {
+            return null;
+        }
     }
 }

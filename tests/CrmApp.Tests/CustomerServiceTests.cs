@@ -21,5 +21,20 @@ namespace CrmApp.Tests
             var savedCustomer = Assert.Single(Store.Customers);
             Assert.Equal("torkel@test.test", savedCustomer.Email);
         }
+
+        [Fact]
+        public void GetById_returns_customer_with_matching_id()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel" },
+                new Customer { Id = 2, Name = "Bo Testsson" }
+            };
+
+            var customer = _sut.GetById(2);
+
+            Assert.NotNull(customer);
+            Assert.Equal("Bo Testsson", customer.Name);
+        }
     }
 }
