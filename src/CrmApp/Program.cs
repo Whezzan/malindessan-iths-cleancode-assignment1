@@ -8,6 +8,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddSingleton<ICustomerRepository, InMemoryCustomerRepository>();
 builder.Services.AddScoped<ICustomerQueries, CustomerService>();
+builder.Services.AddScoped<CustomerService>();
 
 var app = builder.Build();
 
