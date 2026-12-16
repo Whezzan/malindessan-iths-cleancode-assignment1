@@ -27,7 +27,9 @@ namespace CrmApp
 
         public List<Customer> Search(string q)
         {
-            return new List<Customer>();
+            return Store.Customers
+                .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
+                .ToList();
         }
     }
 }
