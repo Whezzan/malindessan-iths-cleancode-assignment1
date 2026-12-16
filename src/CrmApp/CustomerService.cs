@@ -2,6 +2,11 @@ namespace CrmApp
 {
     public class CustomerService
     {
+        public List<Customer> GetAll()
+        {
+            return new List<Customer>();
+        }
+
         public void Add(Customer c)
         {
             if (Store.Customers.Any(x => x.Email == c.Email))

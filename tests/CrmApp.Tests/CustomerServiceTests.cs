@@ -79,5 +79,17 @@ namespace CrmApp.Tests
             var customer = Assert.Single(foundCustomers);
             Assert.Equal("Bo Testsson", customer.Name);
         }
+
+        [Fact]
+        public void GetAll_returns_all_customers()
+        {
+            var anna = new Customer { Id = 1, Name = "Anna Exempel" };
+            var bo = new Customer { Id = 2, Name = "Bo Testsson" };
+            Store.Customers = new List<Customer> { anna, bo };
+
+            var allCustomers = _sut.GetAll();
+
+            Assert.Equal(new List<Customer> { anna, bo }, allCustomers);
+        }
     }
 }
