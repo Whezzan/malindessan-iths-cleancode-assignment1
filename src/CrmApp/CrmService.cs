@@ -52,7 +52,7 @@ public class CrmService : ICrmService
 
     public void Archive(int id)
     {
-        GetById(id)?.Archive();
+        _customerService.Archive(id);
     }
 
     public List<Customer> Search(string q)
