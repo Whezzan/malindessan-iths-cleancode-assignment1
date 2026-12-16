@@ -4,7 +4,7 @@ namespace CrmApp.Tests
     [Collection("Store")]
     public class CustomerServiceTests
     {
-        private readonly CustomerService _sut = new();
+        private readonly CustomerService _sut = new(new InMemoryCustomerRepository());
 
         public CustomerServiceTests()
         {

@@ -20,7 +20,7 @@ public interface ICrmService
 
 public class CrmService : ICrmService
 {
-    private readonly CustomerService _customerService = new();
+    private readonly CustomerService _customerService = new(new InMemoryCustomerRepository());
 
     public List<Customer> GetAll() => _customerService.GetAll();
 

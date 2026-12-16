@@ -2,27 +2,33 @@ namespace CrmApp
 {
     public class CustomerService : ICustomerQueries
     {
+        private readonly ICustomerRepository _repository;
+
+        public CustomerService(ICustomerRepository repository)
+        {
+            _repository = repository;
+        }
+
         public List<Customer> GetAll()
         {
-            return Store.Customers;
+            return _repository.GetAll();
         }
 
         public void Add(Customer c)
         {
-            if (Store.Customers.Any(x => x.Email == c.Email))
+            if (_repository.GetAll().Any(x => x.Email == c.Email))
                 throw new InvalidOperationException("E-post finns redan");
-            c.Id = Store.Customers.Count + 1;
-            Store.Customers.Add(c);
+            _repository.Add(c);
         }
 
         public Customer? GetById(int id)
         {
-            return Store.Customers.FirstOrDefault(c => c.Id == id);
+            return _repository.GetById(id);
         }
 
         public void Delete(int id)
         {
-            Store.Customers.RemoveAll(c => c.Id == id);
+            _repository.Remove(id);
         }
 
         public void Archive(int id)
@@ -37,14 +43,14 @@ namespace CrmApp
 
         public List<Customer> Search(string q)
         {
-            return Store.Customers
+            return _repository.GetAll()
                 .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
                 .ToList();
         }
 
         public double GetTotalValue()
         {
-            return Store.Customers.Sum(c => c.DealValue);
+            return _repository.GetAll().Sum(c => c.DealValue);
         }
 
         public string Stats()
@@ -56,7 +62,7 @@ namespace CrmApp
 
         private string StatsForStatus(string status)
         {
-            var customersWithStatus = Store.Customers.Where(c => c.Status == status).ToList();
+            var customersWithStatus = _repository.GetAll().Where(c => c.Status == status).ToList();
 
             if (customersWithStatus.Count == 0)
                 return "";
