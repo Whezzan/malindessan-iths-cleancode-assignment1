@@ -1,6 +1,5 @@
 using CrmApp;
 using CrmApp.Components;
-using CrmApp;
 
 var builder = WebApplication.CreateBuilder(args);
 
