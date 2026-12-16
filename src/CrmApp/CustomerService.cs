@@ -39,7 +39,7 @@ namespace CrmApp
 
         public double GetTotalValue()
         {
-            return 0;
+            return Store.Customers.Sum(c => c.DealValue);
         }
     }
 }
