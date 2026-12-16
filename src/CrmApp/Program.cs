@@ -1,3 +1,4 @@
+using CrmApp;
 using CrmApp.Components;
 using CrmApp;
 
@@ -10,9 +11,14 @@ builder.Services.AddSingleton<ICustomerRepository, InMemoryCustomerRepository>()
 builder.Services.AddScoped<ICustomerQueries, CustomerService>();
 builder.Services.AddScoped<CustomerService>();
 
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<INoteRepository, InMemoryNoteRepository>();
+builder.Services.AddScoped<INoteService, NoteService>();
+builder.Services.AddScoped<ICrmService, CrmService>();
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
