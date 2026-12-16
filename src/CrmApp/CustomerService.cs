@@ -32,6 +32,7 @@ namespace CrmApp
 
         public void SendWelcomeMail(Customer c)
         {
+            Console.WriteLine("Skickar mejl till " + c.Email + ": Välkommen " + c.Name);
         }
 
         public List<Customer> Search(string q)
