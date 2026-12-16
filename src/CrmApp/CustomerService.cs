@@ -14,11 +14,11 @@ namespace CrmApp
             return _repository.GetAll();
         }
 
-        public void Add(Customer c)
+        public void Add(Customer customer)
         {
-            if (_repository.GetAll().Any(x => x.Email == c.Email))
+            if (_repository.GetAll().Any(existingCustomer => existingCustomer.Email == customer.Email))
                 throw new InvalidOperationException("E-post finns redan");
-            _repository.Add(c);
+            _repository.Add(customer);
         }
 
         public Customer? GetById(int id)
@@ -36,15 +36,15 @@ namespace CrmApp
             GetById(id)?.Archive();
         }
 
-        public void SendWelcomeMail(Customer c)
+        public void SendWelcomeMail(Customer customer)
         {
-            Console.WriteLine("Skickar mejl till " + c.Email + ": Välkommen " + c.Name);
+            Console.WriteLine("Skickar mejl till " + customer.Email + ": Välkommen " + customer.Name);
         }
 
-        public List<Customer> Search(string q)
+        public List<Customer> Search(string searchText)
         {
             return _repository.GetAll()
-                .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
+                .Where(c => c.Name.Contains(searchText) || c.Company.ToLower().Contains(searchText.ToLower()))
                 .ToList();
         }
 
