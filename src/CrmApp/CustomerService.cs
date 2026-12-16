@@ -1,6 +1,6 @@
 namespace CrmApp
 {
-    public class CustomerService
+    public class CustomerService : ICustomerQueries
     {
         public List<Customer> GetAll()
         {
