@@ -77,7 +77,7 @@ public class CrmService : ICrmService
 
     public void SendWelcomeMail(Customer c)
     {
-        Console.WriteLine("Skickar mejl till " + c.Email + ": Välkommen " + c.Name);
+        _customerService.SendWelcomeMail(c);
     }
 
     public string Stats()
