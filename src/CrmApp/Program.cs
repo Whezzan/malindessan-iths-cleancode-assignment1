@@ -1,10 +1,12 @@
 using CrmApp.Components;
+using CrmApp;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddScoped<ICustomerQueries, CustomerService>();
 
 var app = builder.Build();
 
