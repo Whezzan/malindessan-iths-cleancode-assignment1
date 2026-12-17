@@ -13,7 +13,7 @@ public class InMemoryNoteRepository : INoteRepository
 
     public void Add(Note note)
     {
-        note.Id = Store.Notes.Count + 1;
+        note.Id = Store.Notes.Count == 0 ? 1 : Store.Notes.Max(n => n.Id) + 1;
         Store.Notes.Add(note);
     }
 

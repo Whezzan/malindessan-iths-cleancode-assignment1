@@ -42,6 +42,22 @@ public abstract class NoteRepositoryContractTests
     }
 
     [Fact]
+    public void Add_after_remove_gives_unique_id()
+    {
+        var repository = CreateRepository();
+        var first = new Note { CustomerId = 1, Text = "Första" };
+        var second = new Note { CustomerId = 1, Text = "Andra" };
+        repository.Add(first);
+        repository.Add(second);
+        repository.Remove(first.Id);
+
+        var third = new Note { CustomerId = 1, Text = "Tredje" };
+        repository.Add(third);
+
+        Assert.NotEqual(second.Id, third.Id);
+    }
+
+    [Fact]
     public void Remove_deletes_note_with_given_id()
     {
         var repository = CreateRepository();

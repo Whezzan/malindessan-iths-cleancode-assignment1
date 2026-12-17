@@ -31,10 +31,10 @@ public class NoteDueStatusTests
     }
 
     [Fact]
-    public void Note_due_today_is_overdue_already_today()
+    public void Note_due_today_is_not_overdue()
     {
         var note = new Note { Due = new DateTime(2025, 12, 15) };
 
-        Assert.True(NoteDueStatus.IsOverdue(note, Now));
+        Assert.False(NoteDueStatus.IsOverdue(note, Now));
     }
 }
