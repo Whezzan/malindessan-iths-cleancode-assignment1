@@ -193,11 +193,5 @@ namespace CrmApp.Tests
         {
             Assert.True(Helpers.IsValidEmail("anna@example.test"));
         }
-
-        [Fact]
-        public void Email_with_only_at_sign_is_accepted()
-        {
-            Assert.True(Helpers.IsValidEmail("@"));
-        }
     }
 }

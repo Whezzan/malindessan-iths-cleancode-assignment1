@@ -4,7 +4,9 @@ public static class Helpers
 {
     public static bool IsValidEmail(string email)
     {
-        return email.Contains("@");
+        var parts = email.Split('@');
+
+        return parts.Length == 2 && parts.All(part => !string.IsNullOrWhiteSpace(part));
     }
 
     public static string Money(double v)
