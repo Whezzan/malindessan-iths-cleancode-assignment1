@@ -1,0 +1,137 @@
+
+namespace CrmApp.Tests
+{
+    [Collection("Store")]
+    public class CustomerServiceTests
+    {
+        private readonly CustomerService _sut = new(new InMemoryCustomerRepository());
+
+        public CustomerServiceTests()
+        {
+            Store.Customers = new List<Customer>();
+        }
+
+        [Fact]
+        public void Add_saves_new_customer()
+        {
+            var newCustomer = new Customer { Name = "Torkel Test", Email = "torkel@test.test" };
+
+            _sut.Add(newCustomer);
+
+            var savedCustomer = Assert.Single(Store.Customers);
+            Assert.Equal("torkel@test.test", savedCustomer.Email);
+        }
+
+        [Fact]
+        public void GetById_returns_customer_with_matching_id()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel" },
+                new Customer { Id = 2, Name = "Bo Testsson" }
+            };
+
+            var customer = _sut.GetById(2);
+
+            Assert.NotNull(customer);
+            Assert.Equal("Bo Testsson", customer.Name);
+        }
+
+        [Fact]
+        public void Delete_removes_only_customer_with_matching_id()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel" },
+                new Customer { Id = 2, Name = "Bo Testsson" }
+            };
+
+            _sut.Delete(1);
+
+            var remainingCustomer = Assert.Single(Store.Customers);
+            Assert.Equal("Bo Testsson", remainingCustomer.Name);
+        }
+
+        [Fact]
+        public void Archive_sets_customer_status_to_archived()
+        {
+            var customer = new Customer { Id = 1, Name = "Anna Exempel", Status = "Active" };
+            Store.Customers = new List<Customer> { customer };
+
+            _sut.Archive(1);
+
+            Assert.Equal("Arkiverad", customer.Status);
+        }
+
+        [Theory]
+        [InlineData("Bo Testsson")]
+        [InlineData("Testbolaget")]
+        public void Search_finds_customer_by_name_or_company(string searchText)
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel", Company = "Exempel AB" },
+                new Customer { Id = 2, Name = "Bo Testsson", Company = "Testbolaget" }
+            };
+
+            var foundCustomers = _sut.Search(searchText);
+
+            var customer = Assert.Single(foundCustomers);
+            Assert.Equal("Bo Testsson", customer.Name);
+        }
+
+        [Fact]
+        public void GetAll_returns_all_customers()
+        {
+            var anna = new Customer { Id = 1, Name = "Anna Exempel" };
+            var bo = new Customer { Id = 2, Name = "Bo Testsson" };
+            Store.Customers = new List<Customer> { anna, bo };
+
+            var allCustomers = _sut.GetAll();
+
+            Assert.Equal(new List<Customer> { anna, bo }, allCustomers);
+        }
+
+        [Fact]
+        public void GetTotalValue_returns_sum_of_all_deal_values()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, DealValue = 100 },
+                new Customer { Id = 2, DealValue = 250 }
+            };
+
+            var totalValue = _sut.GetTotalValue();
+
+            Assert.Equal(350, totalValue);
+        }
+
+        [Fact]
+        public void Stats_returns_count_and_average_deal_value_for_status()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Status = "Active", DealValue = 100 },
+                new Customer { Id = 2, Status = "Active", DealValue = 300 }
+            };
+
+            var statsText = _sut.Stats();
+
+            Assert.Equal("Active: 2 st, snitt 200\n", statsText);
+        }
+
+        [Fact]
+        public void SendWelcomeMail_writes_welcome_message_to_console()
+        {
+            var customer = new Customer { Name = "Torkel Test", Email = "torkel@test.test" };
+            var originalConsole = Console.Out;
+            var capturedConsole = new StringWriter();
+
+            Console.SetOut(capturedConsole);
+            _sut.SendWelcomeMail(customer);
+            Console.SetOut(originalConsole);
+
+            Assert.Contains("Skickar mejl till torkel@test.test: Välkommen Torkel Test", capturedConsole.ToString());
+        }
+    }
+}

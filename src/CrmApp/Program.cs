@@ -6,6 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddSingleton<ICustomerRepository, InMemoryCustomerRepository>();
+builder.Services.AddScoped<ICustomerQueries, CustomerService>();
+builder.Services.AddScoped<CustomerService>();
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<INoteRepository, InMemoryNoteRepository>();
