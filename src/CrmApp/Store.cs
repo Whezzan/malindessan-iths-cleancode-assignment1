@@ -2,7 +2,9 @@ namespace CrmApp;
 
 public static class Store
 {
-    public static List<Customer> Customers = new()
+    public static List<Customer> Customers = CreateCustomers();
+
+    public static List<Customer> CreateCustomers() => new()
     {
         new Customer { Id = 1, Name = "Anna Exempel", Email = "anna@example.test", Company = "Exempel AB", Type = "Standard", Status = "Active", DealValue = 1250.10 },
         new PremiumCustomer { Id = 2, Name = "Bo Testsson", Email = "bo@example.test", Company = "Testbolaget", Type = "Premium", Status = "Active", DealValue = 980.20 },
