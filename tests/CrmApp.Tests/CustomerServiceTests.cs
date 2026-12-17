@@ -22,6 +22,21 @@ namespace CrmApp.Tests
             Assert.Equal("torkel@test.test", savedCustomer.Email);
         }
 
+        [Theory]
+        [InlineData("", "torkel@test.test", "Namn saknas")]
+        [InlineData(" ", "torkel@test.test", "Namn saknas")]
+        [InlineData("Torkel Test", "", "E-post saknas")]
+        [InlineData("Torkel Test", " ", "E-post saknas")]
+        public void Add_without_name_or_email_gives_error_and_saves_no_customer(string name, string email, string expectedMessage)
+        {
+            var newCustomer = new Customer { Name = name, Email = email };
+
+            var error = Assert.Throws<InvalidOperationException>(() => _sut.Add(newCustomer));
+
+            Assert.Equal(expectedMessage, error.Message);
+            Assert.Empty(Store.Customers);
+        }
+
         [Fact]
         public void GetById_returns_customer_with_matching_id()
         {
