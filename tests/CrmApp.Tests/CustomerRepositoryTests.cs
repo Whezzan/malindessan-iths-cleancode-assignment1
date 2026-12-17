@@ -47,5 +47,16 @@ namespace CrmApp.Tests
             var remainingCustomer = Assert.Single(Store.Customers);
             Assert.Equal(_bo, remainingCustomer);
         }
+
+        [Fact]
+        public void Add_after_remove_gives_id_that_is_not_in_use()
+        {
+            var newCustomer = new Customer { Name = "Torkel Test" };
+
+            _sut.Remove(_anna.Id);
+            _sut.Add(newCustomer);
+
+            Assert.NotEqual(_bo.Id, newCustomer.Id);
+        }
     }
 }
