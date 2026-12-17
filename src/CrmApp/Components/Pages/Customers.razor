@@ -165,14 +165,17 @@
                             newCustomer.Type = type;
                             newCustomer.Status = "Lead";
                             newCustomer.DealValue = dealValue;
-                            CustomerService.Add(newCustomer);
-                            CustomerService.SendWelcomeMail(newCustomer);
-                        }
-                        catch { }
-                        message = "Sparat!";
-                        name = ""; email = ""; company = ""; dealValue = 0;
-                        stats = CustomerService.Stats();
-                        Load();
+							CustomerService.Add(newCustomer);
+							CustomerService.SendWelcomeMail(newCustomer);
+							message = "Sparat!";
+							name = ""; email = ""; company = ""; dealValue = 0;
+							stats = CustomerService.Stats();
+							Load();
+						}
+						catch (InvalidOperationException error)
+						{
+							message = error.Message;
+						}
                     }
                     else { message = "Ogiltig e-post"; }
                 }
