@@ -22,6 +22,9 @@ namespace CrmApp
             if (string.IsNullOrWhiteSpace(customer.Email))
                 throw new InvalidOperationException("E-post saknas");
 
+            if (!Helpers.IsValidEmail(customer.Email))
+                throw new InvalidOperationException("Ogiltig e-post");
+
             if (_repository.GetAll().Any(existingCustomer => existingCustomer.Email == customer.Email))
                 throw new InvalidOperationException("E-post finns redan");
 
