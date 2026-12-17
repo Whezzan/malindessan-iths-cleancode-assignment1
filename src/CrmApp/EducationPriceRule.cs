@@ -2,6 +2,9 @@ namespace CrmApp
 {
     public class EducationPriceRule
     {
+        private const double DiscountRate = 0.15;
+        private const double VatMultiplier = 1.25;
+
         public bool AppliesTo(Customer customer)
         {
             return customer.Type == "Education";
@@ -9,7 +12,9 @@ namespace CrmApp
 
         public double Calculate(double price)
         {
-            return (price - price * 0.15) * 1.25;
+            var discountedPrice = price - price * DiscountRate;
+
+            return discountedPrice * VatMultiplier;
         }
     }
 }
