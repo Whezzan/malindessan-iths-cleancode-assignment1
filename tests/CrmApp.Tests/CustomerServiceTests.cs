@@ -37,10 +37,14 @@ namespace CrmApp.Tests
             Assert.Empty(Store.Customers);
         }
 
-        [Fact]
-        public void Add_with_invalid_email_gives_error_and_saves_no_customer()
+        [Theory]
+        [InlineData("torkel.test")]
+        [InlineData("torkel@")]
+        [InlineData("@test.test")]
+        [InlineData("@")]
+        public void Add_with_invalid_email_gives_error_and_saves_no_customer(string invalidEmail)
         {
-            var newCustomer = new Customer { Name = "Torkel Test", Email = "torkel.test" };
+            var newCustomer = new Customer { Name = "Torkel Test", Email = invalidEmail };
 
             var error = Assert.Throws<InvalidOperationException>(() => _sut.Add(newCustomer));
 
