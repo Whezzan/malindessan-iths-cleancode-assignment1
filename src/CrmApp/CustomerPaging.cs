@@ -4,7 +4,7 @@ namespace CrmApp
     {
         public static List<Customer> GetPage(List<Customer> customers, int pageIndex)
         {
-            return customers.Skip(pageIndex * 10).Take(9).ToList();
+            return customers.Skip(pageIndex * 10).Take(10).ToList();
         }
 
         public static bool HasNextPage(List<Customer> customers, int pageIndex)
