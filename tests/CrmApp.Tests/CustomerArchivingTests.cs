@@ -37,5 +37,13 @@ namespace CrmApp.Tests
 
             Assert.False(wasArchived);
         }
+
+        [Fact]
+        public void Premium_customers_in_start_data_cannot_be_archived()
+        {
+            var premiumCustomers = Store.CreateCustomers().Where(customer => customer.Type == "Premium");
+
+            Assert.All(premiumCustomers, customer => Assert.False(customer.Archive()));
+        }
     }
 }

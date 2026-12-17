@@ -90,10 +90,10 @@
         Paginate();
     }
 
-    private void Paginate()
-    {
-        customersOnPage = customers.Skip(pageIndex * 10).Take(9).ToList();
-    }
+	private void Paginate()
+	{
+		customersOnPage = CustomerPaging.GetPage(customers, pageIndex);
+	}
 
     private void DoSearch()
     {
@@ -124,11 +124,11 @@
         Paginate();
     }
 
-    private void Next()
-    {
-        if ((pageIndex + 1) * 10 < customers.Count) pageIndex++;
-        Paginate();
-    }
+	private void Next()
+	{
+		if (CustomerPaging.HasNextPage(customers, pageIndex)) pageIndex++;
+		Paginate();
+	}
 
 	private void Archive(int id)
 	{
@@ -143,43 +143,41 @@
         Load();
     }
 
-    private void Save()
-    {
-        // TODO: flytta validering
-        if (name != "")
-        {
-            if (email != "")
-            {
-                if (email.Contains("@"))
-                {
-                    if (Helpers.IsValidEmail(email))
-                    {
-                        try
-                        {
-                            Customer newCustomer;
-                            if (type == "Premium") newCustomer = new PremiumCustomer();
-                            else newCustomer = new Customer();
-                            newCustomer.Name = name;
-                            newCustomer.Email = email;
-                            newCustomer.Company = company;
-                            newCustomer.Type = type;
-                            newCustomer.Status = "Lead";
-                            newCustomer.DealValue = dealValue;
-                            CustomerService.Add(newCustomer);
-                            CustomerService.SendWelcomeMail(newCustomer);
-                        }
-                        catch { }
-                        message = "Sparat!";
-                        name = ""; email = ""; company = ""; dealValue = 0;
-                        stats = CustomerService.Stats();
-                        Load();
-                    }
-                    else { message = "Ogiltig e-post"; }
-                }
-                else { message = "Ogiltig e-post"; }
-            }
-            else { message = "E-post saknas"; }
-        }
-        else { message = "Namn saknas"; }
-    }
+	private void Save()
+	{
+		var newCustomer = CreateCustomer();
+
+		try
+		{
+			CustomerService.Add(newCustomer);
+			CustomerService.SendWelcomeMail(newCustomer);
+			message = "Sparat!";
+			ClearForm();
+			Load();
+		}
+		catch (InvalidOperationException error)
+		{
+			message = error.Message;
+		}
+	}
+
+	private Customer CreateCustomer()
+	{
+		var newCustomer = type == "Premium" ? new PremiumCustomer() : new Customer();
+		newCustomer.Name = name;
+		newCustomer.Email = email;
+		newCustomer.Company = company;
+		newCustomer.Type = type;
+		newCustomer.Status = "Lead";
+		newCustomer.DealValue = dealValue;
+		return newCustomer;
+	}
+
+	private void ClearForm()
+	{
+		name = "";
+		email = "";
+		company = "";
+		dealValue = 0;
+	}
 }

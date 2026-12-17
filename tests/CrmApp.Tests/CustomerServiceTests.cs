@@ -22,6 +22,36 @@ namespace CrmApp.Tests
             Assert.Equal("torkel@test.test", savedCustomer.Email);
         }
 
+        [Theory]
+        [InlineData("", "torkel@test.test", "Namn saknas")]
+        [InlineData(" ", "torkel@test.test", "Namn saknas")]
+        [InlineData("Torkel Test", "", "E-post saknas")]
+        [InlineData("Torkel Test", " ", "E-post saknas")]
+        public void Add_without_name_or_email_gives_error_and_saves_no_customer(string name, string email, string expectedMessage)
+        {
+            var newCustomer = new Customer { Name = name, Email = email };
+
+            var error = Assert.Throws<InvalidOperationException>(() => _sut.Add(newCustomer));
+
+            Assert.Equal(expectedMessage, error.Message);
+            Assert.Empty(Store.Customers);
+        }
+
+        [Theory]
+        [InlineData("torkel.test")]
+        [InlineData("torkel@")]
+        [InlineData("@test.test")]
+        [InlineData("@")]
+        public void Add_with_invalid_email_gives_error_and_saves_no_customer(string invalidEmail)
+        {
+            var newCustomer = new Customer { Name = "Torkel Test", Email = invalidEmail };
+
+            var error = Assert.Throws<InvalidOperationException>(() => _sut.Add(newCustomer));
+
+            Assert.Equal("Ogiltig e-post", error.Message);
+            Assert.Empty(Store.Customers);
+        }
+
         [Fact]
         public void GetById_returns_customer_with_matching_id()
         {
@@ -78,6 +108,23 @@ namespace CrmApp.Tests
 
             var customer = Assert.Single(foundCustomers);
             Assert.Equal("Bo Testsson", customer.Name);
+        }
+
+        [Theory]
+        [InlineData("åsa demo")]
+        [InlineData("ÅSA DEMO")]
+        public void Search_by_name_ignores_case(string searchText)
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel" },
+                new Customer { Id = 2, Name = "Åsa Demo" }
+            };
+
+            var foundCustomers = _sut.Search(searchText);
+
+            var customer = Assert.Single(foundCustomers);
+            Assert.Equal("Åsa Demo", customer.Name);
         }
 
         [Fact]

@@ -16,8 +16,18 @@ namespace CrmApp
 
         public void Add(Customer customer)
         {
+            if (string.IsNullOrWhiteSpace(customer.Name))
+                throw new InvalidOperationException("Namn saknas");
+
+            if (string.IsNullOrWhiteSpace(customer.Email))
+                throw new InvalidOperationException("E-post saknas");
+
+            if (!Helpers.IsValidEmail(customer.Email))
+                throw new InvalidOperationException("Ogiltig e-post");
+
             if (_repository.GetAll().Any(existingCustomer => existingCustomer.Email == customer.Email))
                 throw new InvalidOperationException("E-post finns redan");
+
             _repository.Add(customer);
         }
 
@@ -44,7 +54,8 @@ namespace CrmApp
         public List<Customer> Search(string searchText)
         {
             return _repository.GetAll()
-                .Where(c => c.Name.Contains(searchText) || c.Company.ToLower().Contains(searchText.ToLower()))
+                .Where(c => c.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+                    || c.Company.Contains(searchText, StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
 

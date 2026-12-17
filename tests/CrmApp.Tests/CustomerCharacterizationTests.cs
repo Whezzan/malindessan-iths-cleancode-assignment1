@@ -65,18 +65,6 @@ namespace CrmApp.Tests
             Assert.Equal(2, _sut.GetAll().Count);
         }
 
-        [Theory]
-        [InlineData("", "torkel@test.test")]
-        [InlineData("Torkel Test", "")]
-        public void Add_currently_accepts_empty_name_or_email(string name, string email)
-        {
-            var newCustomer = new Customer { Name = name, Email = email };
-
-            _sut.Add(newCustomer);
-
-            Assert.Equal(3, _sut.GetAll().Count);
-        }
-
         [Fact]
         public void Get_customer_by_unknown_id_returns_null()
         {
@@ -204,12 +192,6 @@ namespace CrmApp.Tests
         public void Normal_email_is_valid()
         {
             Assert.True(Helpers.IsValidEmail("anna@example.test"));
-        }
-
-        [Fact]
-        public void Email_with_only_at_sign_is_accepted()
-        {
-            Assert.True(Helpers.IsValidEmail("@"));
         }
     }
 }

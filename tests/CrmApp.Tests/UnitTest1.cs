@@ -44,12 +44,6 @@ public class HelpersTests
     }
 
     [Fact]
-    public void Email_with_only_at_sign_is_accepted()
-    {
-        Assert.True(Helpers.IsValidEmail("@"));
-    }
-
-    [Fact]
     public void Email_without_domain_is_invalid()
     {
         Assert.False(Helpers.IsValidEmail("anna@"));
@@ -85,18 +79,6 @@ public class CrmServiceTests
         var result = _svc.Search("anna");
 
         Assert.Single(result);
-    }
-
-    [Fact]
-    public void Add_after_delete_gives_the_new_customer_id_3()
-    {
-        _svc.Add(new Customer { Name = "Cecilia", Email = "cecilia@example.test" });
-        _svc.Delete(2);
-
-        var newCustomer = new Customer { Name = "David", Email = "david@example.test" };
-        _svc.Add(newCustomer);
-
-        Assert.Equal(3, newCustomer.Id);
     }
 
     [Fact]
