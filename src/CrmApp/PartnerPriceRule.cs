@@ -2,6 +2,9 @@ namespace CrmApp;
 
 public class PartnerPriceRule : IPriceRule
 {
+    private const double DiscountRate = 0.2;
+    private const double VatMultiplier = 1.25;
+
     public bool AppliesTo(Customer customer)
     {
         return customer.Type == "Partner";
@@ -9,6 +12,8 @@ public class PartnerPriceRule : IPriceRule
 
     public double Calculate(double price)
     {
-        return (price - price * 0.2) * 1.25;
+        var discountedPrice = price - price * DiscountRate;
+
+        return discountedPrice * VatMultiplier;
     }
 }
