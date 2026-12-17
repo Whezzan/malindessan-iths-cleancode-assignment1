@@ -38,6 +38,17 @@ namespace CrmApp.Tests
         }
 
         [Fact]
+        public void Add_with_invalid_email_gives_error_and_saves_no_customer()
+        {
+            var newCustomer = new Customer { Name = "Torkel Test", Email = "torkel.test" };
+
+            var error = Assert.Throws<InvalidOperationException>(() => _sut.Add(newCustomer));
+
+            Assert.Equal("Ogiltig e-post", error.Message);
+            Assert.Empty(Store.Customers);
+        }
+
+        [Fact]
         public void GetById_returns_customer_with_matching_id()
         {
             Store.Customers = new List<Customer>
