@@ -4,11 +4,11 @@ public class VipPriceRule : IPriceRule
 {
     public bool AppliesTo(Customer customer)
     {
-        return false;
+        return customer.Type == "VIP";
     }
 
     public double Calculate(double price)
     {
-        return 0;
+        return price * 1.25 - price * 0.2;
     }
 }

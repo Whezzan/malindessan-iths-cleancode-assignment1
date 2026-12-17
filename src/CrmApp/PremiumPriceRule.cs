@@ -4,11 +4,11 @@ public class PremiumPriceRule : IPriceRule
 {
     public bool AppliesTo(Customer customer)
     {
-        return false;
+        return customer.Type == "Premium";
     }
 
     public double Calculate(double price)
     {
-        return 0;
+        return (price - price * 0.1) * 1.25;
     }
 }
