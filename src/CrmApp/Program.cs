@@ -15,6 +15,10 @@ builder.Services.AddSingleton<INoteRepository, InMemoryNoteRepository>();
 builder.Services.AddScoped<INoteService, NoteService>();
 builder.Services.AddScoped<ICrmService, CrmService>();
 
+builder.Services.AddSingleton<IPriceRule, PremiumPriceRule>();
+builder.Services.AddSingleton<IPriceRule, VipPriceRule>();
+builder.Services.AddSingleton<PriceCalculator>();
+
 var app = builder.Build();
 
 // Configure
