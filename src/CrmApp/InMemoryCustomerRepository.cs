@@ -14,7 +14,7 @@ namespace CrmApp
 
         public void Add(Customer customer)
         {
-            customer.Id = Store.Customers.Count + 1;
+            customer.Id = Store.Customers.Count == 0 ? 1 : Store.Customers.Max(c => c.Id) + 1;
             Store.Customers.Add(customer);
         }
 

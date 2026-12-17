@@ -88,18 +88,6 @@ public class CrmServiceTests
     }
 
     [Fact]
-    public void Add_after_delete_gives_the_new_customer_id_3()
-    {
-        _svc.Add(new Customer { Name = "Cecilia", Email = "cecilia@example.test" });
-        _svc.Delete(2);
-
-        var newCustomer = new Customer { Name = "David", Email = "david@example.test" };
-        _svc.Add(newCustomer);
-
-        Assert.Equal(3, newCustomer.Id);
-    }
-
-    [Fact]
     public void Add_gives_every_customer_a_unique_id()
     {
         _svc.Delete(1);
