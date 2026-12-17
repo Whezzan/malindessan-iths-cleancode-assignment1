@@ -1,6 +1,6 @@
 namespace CrmApp
 {
-    public class StandardPriceRule
+    public class StandardPriceRule : IPriceRule
     {
         private const double VatMultiplier = 1.25;
 
