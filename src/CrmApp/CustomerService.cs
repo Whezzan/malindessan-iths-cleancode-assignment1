@@ -16,8 +16,15 @@ namespace CrmApp
 
         public void Add(Customer customer)
         {
+            if (string.IsNullOrWhiteSpace(customer.Name))
+                throw new InvalidOperationException("Namn saknas");
+
+            if (string.IsNullOrWhiteSpace(customer.Email))
+                throw new InvalidOperationException("E-post saknas");
+
             if (_repository.GetAll().Any(existingCustomer => existingCustomer.Email == customer.Email))
                 throw new InvalidOperationException("E-post finns redan");
+
             _repository.Add(customer);
         }
 
