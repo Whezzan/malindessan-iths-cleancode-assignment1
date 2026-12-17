@@ -27,5 +27,20 @@ namespace CrmApp.Tests
 
             Assert.False(_sut.AppliesTo(customer));
         }
+
+        [Fact]
+        public void PriceCalculator_uses_education_rule_for_education_customer()
+        {
+            var priceCalculator = new PriceCalculator(new IPriceRule[]
+            {
+                new StandardPriceRule(),
+                new EducationPriceRule()
+            });
+            var customer = new Customer { Type = "Education" };
+
+            var priceWithVat = priceCalculator.Calculate(customer, 100);
+
+            Assert.Equal(106.25, priceWithVat, 10);
+        }
     }
 }
