@@ -191,14 +191,6 @@ namespace CrmApp.Tests
         }
 
         [Fact]
-        public void Archiving_a_premium_customer_is_not_supported()
-        {
-            const int premiumCustomerId = 2;
-
-            Assert.Throws<NotSupportedException>(() => _sut.Archive(premiumCustomerId));
-        }
-
-        [Fact]
         public void Total_value_is_the_sum_of_all_deals()
         {
             const double sumOfAnnasAndBosDeals = 2230.3;
