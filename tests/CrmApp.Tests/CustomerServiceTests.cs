@@ -80,6 +80,23 @@ namespace CrmApp.Tests
             Assert.Equal("Bo Testsson", customer.Name);
         }
 
+        [Theory]
+        [InlineData("åsa demo")]
+        [InlineData("ÅSA DEMO")]
+        public void Search_by_name_ignores_case(string searchText)
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel" },
+                new Customer { Id = 2, Name = "Åsa Demo" }
+            };
+
+            var foundCustomers = _sut.Search(searchText);
+
+            var customer = Assert.Single(foundCustomers);
+            Assert.Equal("Åsa Demo", customer.Name);
+        }
+
         [Fact]
         public void GetAll_returns_all_customers()
         {
