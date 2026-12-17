@@ -17,6 +17,7 @@ builder.Services.AddScoped<ICrmService, CrmService>();
 
 builder.Services.AddSingleton<IPriceRule, PremiumPriceRule>();
 builder.Services.AddSingleton<IPriceRule, VipPriceRule>();
+builder.Services.AddSingleton<IPriceRule, PartnerPriceRule>();
 builder.Services.AddSingleton<PriceCalculator>();
 
 var app = builder.Build();

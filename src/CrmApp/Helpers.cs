@@ -39,6 +39,7 @@ public static class Pricing
         {
             new PremiumPriceRule(),
             new VipPriceRule(),
+            new PartnerPriceRule(),
         });
 
         return calculator.Calculate(c, price);
