@@ -2,6 +2,7 @@
 @page "/customers"
 @rendermode InteractiveServer
 @inject CustomerService CustomerService
+@inject PriceCalculator PriceCalculator
 
 <PageTitle>Kunder</PageTitle>
 
@@ -31,8 +32,8 @@
 			<td>@customer.Type</td>
 			<td>@customer.Status</td>
 			<td>@customer.DealValue</td>
-			<td>@Pricing.Calc(customer, customer.DealValue)</td>
-            <td>
+			<td>@PriceCalculator.Calculate(customer, customer.DealValue)</td>
+			<td>
 				<button @onclick="() => Archive(customer.Id)">Arkivera</button>
 				<button @onclick="() => Remove(customer.Id)">Radera</button>
             </td>
