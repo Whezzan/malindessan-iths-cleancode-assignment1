@@ -16,7 +16,7 @@ public static class Store
         new Customer { Id = 8, Name = "Gustav Fake", Email = "gustav@example.test", Company = "Fake Fabriker", Type = "VIP", Status = "Active", DealValue = 12000 },
         new Customer { Id = 9, Name = "Hanna Syntet", Email = "hanna@example.test", Company = "Syntet Tjänster", Type = "Standard", Status = "Lead", DealValue = 99.9 },
         new Customer { Id = 10, Name = "Ivar Dummy", Email = "ivar@example.test", Company = "Dummy Design", Type = "Standard", Status = "Active", DealValue = 640 },
-        new Customer { Id = 11, Name = "Johanna Tänkt", Email = "johanna@example.test", Company = "Tänkt Konsult", Type = "Premium", Status = "Lead", DealValue = 1800 },
+        new PremiumCustomer { Id = 11, Name = "Johanna Tänkt", Email = "johanna@example.test", Company = "Tänkt Konsult", Type = "Premium", Status = "Lead", DealValue = 1800 },
     };
 
     public static List<Note> Notes = new()
