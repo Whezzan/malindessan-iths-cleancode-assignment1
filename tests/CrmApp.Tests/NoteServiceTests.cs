@@ -53,17 +53,6 @@ public class NoteServiceTests
         Assert.False(_service.IsOverdue(tomorrow));
     }
 
-    private class FakeNoteRepository : INoteRepository
-    {
-        public List<Note> Notes { get; } = new();
-
-        public List<Note> GetAll() => Notes;
-
-        public void Add(Note note) => Notes.Add(note);
-
-        public void Remove(int id) => Notes.RemoveAll(n => n.Id == id);
-    }
-
     private class FixedTimeProvider : TimeProvider
     {
         private readonly DateTimeOffset _now;
