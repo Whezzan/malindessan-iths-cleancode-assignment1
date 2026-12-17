@@ -10,17 +10,18 @@ public class Customer
     public string Status { get; set; } = "Lead";
     public double DealValue { get; set; }
 
-    public virtual void Archive()
+    public virtual bool Archive()
     {
         Status = "Arkiverad";
+        return true;
     }
 }
 
 public class PremiumCustomer : Customer
 {
-    public override void Archive()
+    public override bool Archive()
     {
-        throw new NotSupportedException("Premiumkunder kan inte arkiveras");
+        return false;
     }
 }
 

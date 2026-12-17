@@ -31,9 +31,9 @@ namespace CrmApp
             _repository.Remove(id);
         }
 
-        public void Archive(int id)
+        public bool Archive(int id)
         {
-            GetById(id)?.Archive();
+            return GetById(id)?.Archive() ?? false;
         }
 
         public void SendWelcomeMail(Customer customer)

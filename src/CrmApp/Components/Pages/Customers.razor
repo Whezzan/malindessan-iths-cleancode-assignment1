@@ -128,11 +128,12 @@
         Paginate();
     }
 
-    private void Archive(int id)
-    {
-        CustomerService.Archive(id);
-        Load();
-    }
+	private void Archive(int id)
+	{
+		var wasArchived = CustomerService.Archive(id);
+		message = wasArchived ? "" : "Kunden arkiverades inte. Premiumkunder kan inte arkiveras.";
+		Load();
+	}
 
     private void Remove(int id)
     {

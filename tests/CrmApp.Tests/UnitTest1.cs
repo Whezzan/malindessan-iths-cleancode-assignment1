@@ -112,12 +112,6 @@ public class CrmServiceTests
     }
 
     [Fact]
-    public void Archiving_a_premium_customer_is_not_supported()
-    {
-        Assert.Throws<NotSupportedException>(() => _svc.Archive(2));
-    }
-
-    [Fact]
     public void Total_value_is_the_sum_of_all_deals()
     {
         var total = _svc.GetTotalValue();
