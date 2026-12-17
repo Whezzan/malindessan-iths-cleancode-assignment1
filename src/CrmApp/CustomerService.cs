@@ -44,7 +44,8 @@ namespace CrmApp
         public List<Customer> Search(string searchText)
         {
             return _repository.GetAll()
-                .Where(c => c.Name.Contains(searchText) || c.Company.ToLower().Contains(searchText.ToLower()))
+                .Where(c => c.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+                    || c.Company.Contains(searchText, StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
 
