@@ -90,10 +90,10 @@
         Paginate();
     }
 
-    private void Paginate()
-    {
-        customersOnPage = customers.Skip(pageIndex * 10).Take(9).ToList();
-    }
+	private void Paginate()
+	{
+		customersOnPage = CustomerPaging.GetPage(customers, pageIndex);
+	}
 
     private void DoSearch()
     {
@@ -124,11 +124,11 @@
         Paginate();
     }
 
-    private void Next()
-    {
-        if ((pageIndex + 1) * 10 < customers.Count) pageIndex++;
-        Paginate();
-    }
+	private void Next()
+	{
+		if (CustomerPaging.HasNextPage(customers, pageIndex)) pageIndex++;
+		Paginate();
+	}
 
 	private void Archive(int id)
 	{
