@@ -11,6 +11,9 @@ public class PriceCalculator
 
     public double Calculate(Customer customer, double price)
     {
-        return 0;
+        var rule = _rules.FirstOrDefault(r => r.AppliesTo(customer));
+        if (rule == null)
+            return price * 1.25;
+        return rule.Calculate(price);
     }
 }
