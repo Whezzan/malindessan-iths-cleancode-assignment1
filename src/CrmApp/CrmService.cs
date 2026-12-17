@@ -4,17 +4,10 @@ public interface ICrmService
 {
     List<Customer> GetAll();
     Customer? GetById(int id);
-    void Add(Customer c);
     void Update(Customer c);
-    void Delete(int id);
-    void Archive(int id);
-    List<Customer> Search(string q);
     List<Note> GetNotes();
     void AddNote(Note n);
     void DeleteNote(int id);
-    double GetTotalValue();
-    void SendWelcomeMail(Customer c);
-    string Stats();
     string ExportCsv();
 }
 
@@ -25,11 +18,6 @@ public class CrmService : ICrmService
     public List<Customer> GetAll() => _customerService.GetAll();
 
     public Customer? GetById(int id) => _customerService.GetById(id);
-
-    public void Add(Customer c)
-    {
-        _customerService.Add(c);
-    }
 
     public void Update(Customer c)
     {
@@ -45,21 +33,6 @@ public class CrmService : ICrmService
         old.DealValue = c.DealValue;
     }
 
-    public void Delete(int id)
-    {
-        _customerService.Delete(id);
-    }
-
-    public void Archive(int id)
-    {
-        _customerService.Archive(id);
-    }
-
-    public List<Customer> Search(string q)
-    {
-        return _customerService.Search(q);
-    }
-
     public List<Note> GetNotes() => Store.Notes;
 
     public void AddNote(Note n)
@@ -71,18 +44,6 @@ public class CrmService : ICrmService
     public void DeleteNote(int id)
     {
         Store.Notes.RemoveAll(n => n.Id == id);
-    }
-
-    public double GetTotalValue() => _customerService.GetTotalValue();
-
-    public void SendWelcomeMail(Customer c)
-    {
-        _customerService.SendWelcomeMail(c);
-    }
-
-    public string Stats()
-    {
-        return _customerService.Stats();
     }
 
     public string ExportCsv()
