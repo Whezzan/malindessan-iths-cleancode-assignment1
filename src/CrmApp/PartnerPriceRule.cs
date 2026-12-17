@@ -4,11 +4,11 @@ public class PartnerPriceRule : IPriceRule
 {
     public bool AppliesTo(Customer customer)
     {
-        return false;
+        return customer.Type == "Partner";
     }
 
     public double Calculate(double price)
     {
-        return 0;
+        return (price - price * 0.2) * 1.25;
     }
 }
