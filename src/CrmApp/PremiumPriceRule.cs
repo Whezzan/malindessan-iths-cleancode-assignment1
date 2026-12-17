@@ -3,7 +3,6 @@ namespace CrmApp;
 public class PremiumPriceRule : IPriceRule
 {
     private const double DiscountRate = 0.1;
-    private const double VatMultiplier = 1.25;
 
     public bool AppliesTo(Customer customer)
     {
@@ -14,6 +13,6 @@ public class PremiumPriceRule : IPriceRule
     {
         var discountedPrice = price - price * DiscountRate;
 
-        return discountedPrice * VatMultiplier;
+        return discountedPrice * Vat.Multiplier;
     }
 }
