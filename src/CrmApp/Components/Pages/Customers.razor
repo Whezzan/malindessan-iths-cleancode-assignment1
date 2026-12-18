@@ -3,6 +3,7 @@
 @rendermode InteractiveServer
 @inject ICustomerService CustomerService
 @inject IWelcomeMailSender WelcomeMailSender
+@inject IStatsLogger StatsLogger
 @inject PriceCalculator PriceCalculator
 
 <PageTitle>Kunder</PageTitle>
@@ -88,6 +89,7 @@
         customers = CustomerService.GetAll();
         totalDealValue = CustomerService.GetTotalValue();
         stats = CustomerService.Stats();
+		StatsLogger.Log(stats);
         Paginate();
     }
 
