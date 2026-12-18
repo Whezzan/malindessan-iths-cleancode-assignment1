@@ -1,14 +1,14 @@
 
 namespace CrmApp.Tests
 {
-    [Collection("Store")]
     public class CustomerServiceTests
     {
-        private readonly CustomerService _sut = new(new InMemoryCustomerRepository());
+        private readonly FakeCustomerRepository _repository = new();
+        private readonly CustomerService _sut;
 
         public CustomerServiceTests()
         {
-            Store.Customers = new List<Customer>();
+            _sut = new CustomerService(_repository);
         }
 
         [Fact]
@@ -18,7 +18,7 @@ namespace CrmApp.Tests
 
             _sut.Add(newCustomer);
 
-            var savedCustomer = Assert.Single(Store.Customers);
+            var savedCustomer = Assert.Single(_repository.Customers);
             Assert.Equal("torkel@test.test", savedCustomer.Email);
         }
 
@@ -34,7 +34,7 @@ namespace CrmApp.Tests
             var error = Assert.Throws<InvalidOperationException>(() => _sut.Add(newCustomer));
 
             Assert.Equal(expectedMessage, error.Message);
-            Assert.Empty(Store.Customers);
+            Assert.Empty(_repository.Customers);
         }
 
         [Theory]
@@ -49,13 +49,13 @@ namespace CrmApp.Tests
             var error = Assert.Throws<InvalidOperationException>(() => _sut.Add(newCustomer));
 
             Assert.Equal("Ogiltig e-post", error.Message);
-            Assert.Empty(Store.Customers);
+            Assert.Empty(_repository.Customers);
         }
 
         [Fact]
         public void GetById_returns_customer_with_matching_id()
         {
-            Store.Customers = new List<Customer>
+            _repository.Customers = new List<Customer>
             {
                 new Customer { Id = 1, Name = "Anna Exempel" },
                 new Customer { Id = 2, Name = "Bo Testsson" }
@@ -70,7 +70,7 @@ namespace CrmApp.Tests
         [Fact]
         public void Delete_removes_only_customer_with_matching_id()
         {
-            Store.Customers = new List<Customer>
+            _repository.Customers = new List<Customer>
             {
                 new Customer { Id = 1, Name = "Anna Exempel" },
                 new Customer { Id = 2, Name = "Bo Testsson" }
@@ -78,7 +78,7 @@ namespace CrmApp.Tests
 
             _sut.Delete(1);
 
-            var remainingCustomer = Assert.Single(Store.Customers);
+            var remainingCustomer = Assert.Single(_repository.Customers);
             Assert.Equal("Bo Testsson", remainingCustomer.Name);
         }
 
@@ -86,7 +86,7 @@ namespace CrmApp.Tests
         public void Archive_sets_customer_status_to_archived()
         {
             var customer = new Customer { Id = 1, Name = "Anna Exempel", Status = "Active" };
-            Store.Customers = new List<Customer> { customer };
+            _repository.Customers = new List<Customer> { customer };
 
             _sut.Archive(1);
 
@@ -98,7 +98,7 @@ namespace CrmApp.Tests
         [InlineData("Testbolaget")]
         public void Search_finds_customer_by_name_or_company(string searchText)
         {
-            Store.Customers = new List<Customer>
+            _repository.Customers = new List<Customer>
             {
                 new Customer { Id = 1, Name = "Anna Exempel", Company = "Exempel AB" },
                 new Customer { Id = 2, Name = "Bo Testsson", Company = "Testbolaget" }
@@ -115,7 +115,7 @@ namespace CrmApp.Tests
         [InlineData("ÅSA DEMO")]
         public void Search_by_name_ignores_case(string searchText)
         {
-            Store.Customers = new List<Customer>
+            _repository.Customers = new List<Customer>
             {
                 new Customer { Id = 1, Name = "Anna Exempel" },
                 new Customer { Id = 2, Name = "Åsa Demo" }
@@ -132,7 +132,7 @@ namespace CrmApp.Tests
         {
             var anna = new Customer { Id = 1, Name = "Anna Exempel" };
             var bo = new Customer { Id = 2, Name = "Bo Testsson" };
-            Store.Customers = new List<Customer> { anna, bo };
+            _repository.Customers = new List<Customer> { anna, bo };
 
             var allCustomers = _sut.GetAll();
 
@@ -142,7 +142,7 @@ namespace CrmApp.Tests
         [Fact]
         public void GetTotalValue_returns_sum_of_all_deal_values()
         {
-            Store.Customers = new List<Customer>
+            _repository.Customers = new List<Customer>
             {
                 new Customer { Id = 1, DealValue = 100 },
                 new Customer { Id = 2, DealValue = 250 }
@@ -156,7 +156,7 @@ namespace CrmApp.Tests
         [Fact]
         public void Stats_returns_count_and_average_deal_value_for_status()
         {
-            Store.Customers = new List<Customer>
+            _repository.Customers = new List<Customer>
             {
                 new Customer { Id = 1, Status = "Active", DealValue = 100 },
                 new Customer { Id = 2, Status = "Active", DealValue = 300 }
@@ -171,7 +171,7 @@ namespace CrmApp.Tests
         [Fact]
         public void Stats_does_not_write_to_console()
         {
-            Store.Customers = new List<Customer>
+            _repository.Customers = new List<Customer>
             {
                 new Customer { Id = 1, Status = "Active", DealValue = 100 }
             };
