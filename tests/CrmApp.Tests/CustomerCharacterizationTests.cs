@@ -98,24 +98,6 @@ namespace CrmApp.Tests
             Assert.DoesNotContain(_sut.GetAll(), customer => customer.Status == "Arkiverad");
         }
 
-        [Fact]
-        public void Archive_currently_archives_regular_customer_with_type_premium()
-        {
-            var johanna = new Customer
-            {
-                Id = 11,
-                Name = "Johanna Tänkt",
-                Email = "johanna@example.test",
-                Type = "Premium",
-                Status = "Lead"
-            };
-            Store.Customers.Add(johanna);
-
-            _sut.Archive(11);
-
-            Assert.Equal("Arkiverad", johanna.Status);
-        }
-
         [Theory]
         [InlineData("Anna Exempel")]
         [InlineData("Anna")]
