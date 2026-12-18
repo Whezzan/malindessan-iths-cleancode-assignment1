@@ -4,6 +4,15 @@ namespace CrmApp.Tests;
 
 public class PricingCharacterizationTests
 {
+    private readonly PriceCalculator _calculator = new(new IPriceRule[]
+    {
+        new StandardPriceRule(),
+        new EducationPriceRule(),
+        new PremiumPriceRule(),
+        new VipPriceRule(),
+        new PartnerPriceRule(),
+    });
+
     [Theory]
     [InlineData("Standard", 100, 125)]
     [InlineData("Premium", 100, 112.5)]
@@ -15,7 +24,7 @@ public class PricingCharacterizationTests
     {
         var customer = new Customer { Type = type };
 
-        var result = Pricing.Calc(customer, price);
+        var result = _calculator.Calculate(customer, price);
 
         Assert.Equal(expected, result, 10);
     }
@@ -25,7 +34,7 @@ public class PricingCharacterizationTests
     {
         var customer = new PremiumCustomer { Type = "Premium" };
 
-        var result = Pricing.Calc(customer, 100);
+        var result = _calculator.Calculate(customer, 100);
 
         Assert.Equal(112.5, result, 10);
     }
