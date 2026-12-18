@@ -14,7 +14,6 @@ builder.Services.AddSingleton<IStatsLogger, ConsoleStatsLogger>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<INoteRepository, InMemoryNoteRepository>();
 builder.Services.AddScoped<INoteService, NoteService>();
-builder.Services.AddScoped<ICrmService, CrmService>();
 
 builder.Services.AddSingleton<IPriceRule, StandardPriceRule>();
 builder.Services.AddSingleton<IPriceRule, EducationPriceRule>();
