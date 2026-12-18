@@ -166,5 +166,29 @@ namespace CrmApp.Tests
 
             Assert.Equal("Active: 2 st, snitt 200\n", statsText);
         }
+
+
+        [Fact]
+        public void Stats_does_not_write_to_console()
+        {
+            Store.Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Status = "Active", DealValue = 100 }
+            };
+            var originalConsole = Console.Out;
+            var capturedConsole = new StringWriter();
+
+            try
+            {
+                Console.SetOut(capturedConsole);
+                _sut.Stats();
+            }
+            finally
+            {
+                Console.SetOut(originalConsole);
+            }
+
+            Assert.Empty(capturedConsole.ToString());
+        }
     }
 }
