@@ -46,11 +46,6 @@ namespace CrmApp
             return GetById(id)?.Archive() ?? false;
         }
 
-        public void SendWelcomeMail(Customer customer)
-        {
-            Console.WriteLine("Skickar mejl till " + customer.Email + ": Välkommen " + customer.Name);
-        }
-
         public List<Customer> Search(string searchText)
         {
             return _repository.GetAll()

@@ -8,6 +8,5 @@ namespace CrmApp
         List<Customer> Search(string searchText);
         double GetTotalValue();
         string Stats();
-        void SendWelcomeMail(Customer customer);
     }
 }

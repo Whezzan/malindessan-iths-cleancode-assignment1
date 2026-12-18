@@ -2,6 +2,7 @@
 @page "/customers"
 @rendermode InteractiveServer
 @inject ICustomerService CustomerService
+@inject IWelcomeMailSender WelcomeMailSender
 @inject PriceCalculator PriceCalculator
 
 <PageTitle>Kunder</PageTitle>
@@ -150,7 +151,7 @@
 		try
 		{
 			CustomerService.Add(newCustomer);
-			CustomerService.SendWelcomeMail(newCustomer);
+			WelcomeMailSender.Send(newCustomer);
 			message = "Sparat!";
 			ClearForm();
 			Load();
