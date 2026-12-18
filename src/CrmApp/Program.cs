@@ -3,12 +3,11 @@ using CrmApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddSingleton<ICustomerRepository, InMemoryCustomerRepository>();
-builder.Services.AddScoped<ICustomerQueries, CustomerService>();
-builder.Services.AddScoped<CustomerService>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<ICustomerQueries>(services => services.GetRequiredService<ICustomerService>());
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<INoteRepository, InMemoryNoteRepository>();
@@ -24,7 +23,6 @@ builder.Services.AddSingleton<PriceCalculator>();
 
 var app = builder.Build();
 
-// Configure
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
