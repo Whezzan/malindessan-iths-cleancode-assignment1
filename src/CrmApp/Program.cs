@@ -8,6 +8,7 @@ builder.Services.AddRazorComponents()
 builder.Services.AddSingleton<ICustomerRepository, InMemoryCustomerRepository>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<ICustomerQueries>(services => services.GetRequiredService<ICustomerService>());
+builder.Services.AddSingleton<IWelcomeMailSender, ConsoleWelcomeMailSender>();
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<INoteRepository, InMemoryNoteRepository>();
