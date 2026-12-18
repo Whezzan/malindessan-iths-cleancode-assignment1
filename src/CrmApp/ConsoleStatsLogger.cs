@@ -4,6 +4,7 @@ namespace CrmApp
     {
         public void Log(string statsText)
         {
+            Console.WriteLine(statsText);
         }
     }
 }
