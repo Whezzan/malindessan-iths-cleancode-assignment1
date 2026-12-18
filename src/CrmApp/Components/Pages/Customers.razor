@@ -114,9 +114,7 @@
 
     private void DoSort()
     {
-        if (sortBy == "name") customers = customers.OrderBy(c => c.Name, StringComparer.Ordinal).ToList();
-        else if (sortBy == "company") customers = customers.OrderBy(c => c.Company, StringComparer.Ordinal).ToList();
-        else if (sortBy == "value") customers = customers.OrderByDescending(c => c.DealValue).ToList();
+		customers = CustomerSorting.Sort(customers, sortBy);
         pageIndex = 0;
         Paginate();
     }
