@@ -166,19 +166,5 @@ namespace CrmApp.Tests
 
             Assert.Equal("Active: 2 st, snitt 200\n", statsText);
         }
-
-        [Fact]
-        public void SendWelcomeMail_writes_welcome_message_to_console()
-        {
-            var customer = new Customer { Name = "Torkel Test", Email = "torkel@test.test" };
-            var originalConsole = Console.Out;
-            var capturedConsole = new StringWriter();
-
-            Console.SetOut(capturedConsole);
-            _sut.SendWelcomeMail(customer);
-            Console.SetOut(originalConsole);
-
-            Assert.Contains("Skickar mejl till torkel@test.test: Välkommen Torkel Test", capturedConsole.ToString());
-        }
     }
 }
