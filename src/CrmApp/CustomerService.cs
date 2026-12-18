@@ -61,9 +61,7 @@ namespace CrmApp
 
         public string Stats()
         {
-            var statsText = StatsForStatus("Active") + StatsForStatus("Lead") + StatsForStatus("Lost");
-            Console.WriteLine(statsText);
-            return statsText;
+            return StatsForStatus("Active") + StatsForStatus("Lead") + StatsForStatus("Lost");
         }
 
         private string StatsForStatus(string status)
