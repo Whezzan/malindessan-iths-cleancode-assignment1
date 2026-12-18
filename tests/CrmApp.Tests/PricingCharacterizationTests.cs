@@ -1,23 +1,21 @@
 using CrmApp;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CrmApp.Tests;
 
 public class PricingCharacterizationTests
 {
-    private readonly PriceCalculator _calculator = new(new IPriceRule[]
-    {
-        new StandardPriceRule(),
-        new EducationPriceRule(),
-        new PremiumPriceRule(),
-        new VipPriceRule(),
-        new PartnerPriceRule(),
-    });
+    private readonly PriceCalculator _calculator = new ServiceCollection()
+        .AddPricing()
+        .BuildServiceProvider()
+        .GetRequiredService<PriceCalculator>();
 
     [Theory]
     [InlineData("Standard", 100, 125)]
     [InlineData("Premium", 100, 112.5)]
     [InlineData("VIP", 100, 105)]
     [InlineData("Partner", 100, 100)]
+    [InlineData("Education", 100, 106.25)]
     [InlineData("Okänd", 100, 125)]
     [InlineData("Standard", 0, 0)]
     public void Calc_gives_todays_price_for_customer_type(string type, double price, double expected)
