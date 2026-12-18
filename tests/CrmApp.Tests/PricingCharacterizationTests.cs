@@ -3,12 +3,20 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CrmApp.Tests;
 
-public class PricingCharacterizationTests
+public class PricingCharacterizationTests : IDisposable
 {
-    private readonly PriceCalculator _calculator = new ServiceCollection()
-        .AddPricing()
-        .BuildServiceProvider()
-        .GetRequiredService<PriceCalculator>();
+    private readonly ServiceProvider _provider;
+    private readonly PriceCalculator _calculator;
+
+    public PricingCharacterizationTests()
+    {
+        _provider = new ServiceCollection()
+            .AddPricing()
+            .BuildServiceProvider();
+        _calculator = _provider.GetRequiredService<PriceCalculator>();
+    }
+
+    public void Dispose() => _provider.Dispose();
 
     [Theory]
     [InlineData("Standard", 100, 125)]
