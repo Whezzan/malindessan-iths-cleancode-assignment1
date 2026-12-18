@@ -1,6 +1,6 @@
 namespace CrmApp
 {
-    public class CustomerService : ICustomerQueries
+    public class CustomerService : ICustomerService
     {
         private readonly ICustomerRepository _repository;
 
