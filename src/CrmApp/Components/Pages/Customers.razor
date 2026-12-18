@@ -146,7 +146,7 @@
 
 	private void Save()
 	{
-		var newCustomer = CreateCustomer();
+		var newCustomer = CustomerFactory.Create(type: type, name: name, email: email, company: company, dealValue: dealValue);
 
 		try
 		{
@@ -160,18 +160,6 @@
 		{
 			message = error.Message;
 		}
-	}
-
-	private Customer CreateCustomer()
-	{
-		var newCustomer = type == "Premium" ? new PremiumCustomer() : new Customer();
-		newCustomer.Name = name;
-		newCustomer.Email = email;
-		newCustomer.Company = company;
-		newCustomer.Type = type;
-		newCustomer.Status = "Lead";
-		newCustomer.DealValue = dealValue;
-		return newCustomer;
 	}
 
 	private void ClearForm()
